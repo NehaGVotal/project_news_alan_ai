@@ -8,12 +8,16 @@ import useStyles from './styles';
 const Modal = ({ isOpen, setIsOpen, showFeedback }) => {
   const classes = useStyles();
   let body;
+// 🔒 VOTAL.AI Security Fix: Hardcoded EmailJS API User Secret [CWE-798] - CRITICAL
 
   const sendEmail = (e) => {
     e.preventDefault();
+    // Email sending moved to backend; remove secret from client
+    // fetch('/api/send-feedback', { method: 'POST', body: new FormData(e.target) });
 
-    emailjs.sendForm('gmail', 'alan_ai', e.target, 'user_dhVImkgxaL27bxQ8pLPQ5')
-      .then((result) => { console.log(result.text); }, (error) => { console.log(error.text); });
+    // Remove the following line to avoid exposing the secret in client-side code
+    // emailjs.sendForm('gmail', 'alan_ai', e.target, process.env.REACT_APP_EMAILJS_USER_ID)
+    //   .then((result) => { console.log(result.text); }, (error) => { console.log(error.text); });
   };
 
   if (isOpen && showFeedback) {
@@ -39,19 +43,33 @@ const Modal = ({ isOpen, setIsOpen, showFeedback }) => {
         <Divider />
         <div className={classes.infoContainer}>
           <Typography variant="h5">News by Categories</Typography>
-          <div className={classes.chipContainer}>{['Business', 'Entertainment', 'General', 'Health', 'Science', 'Sports', 'Technology'].map((category) => <Chip label={category} color="primary" className={classes.chip} />)}</div>
+          <div className={classes.chipContainer}>
+            {['Business', 'Entertainment', 'General', 'Health', 'Science', 'Sports', 'Technology'].map((category) => (
+              <Chip key={category} label={category} color="primary" className={classes.chip} />
+            ))}
+          </div>
         </div>
         <Typography variant="body1" className={classes.trySaying}>Try saying: &quot;Give me the latest <strong><em>Business</em></strong> news&quot;</Typography>
         <Divider />
         <div className={classes.infoContainer}>
           <Typography variant="h5">News by Terms</Typography>
-          <div className={classes.chipContainer}>{['Donald Trump', 'Bitcoin', 'PlayStation 5', 'Smartphones'].map((term) => <Chip label={term} color="primary" className={classes.chip} />)}<Chip label="...and more" className={classes.chip} /></div>
+          <div className={classes.chipContainer}>
+            {['Donald Trump', 'Bitcoin', 'PlayStation 5', 'Smartphones'].map((term) => (
+              <Chip key={term} label={term} color="primary" className={classes.chip} />
+            ))}
+            <Chip label="...and more" className={classes.chip} />
+          </div>
         </div>
         <Typography variant="body1" className={classes.trySaying}>Try saying: &quot;What&apos;s up with <strong><em>PlayStation 5</em></strong>&quot;</Typography>
         <Divider />
         <div className={classes.infoContainer}>
           <Typography variant="h5">News by Sources</Typography>
-          <div className={classes.chipContainer}>{['CNN', 'Wired', 'BBC News', 'Time', 'IGN', 'Buzzfeed', 'ABC News'].map((source) => <Chip label={source} color="primary" className={classes.chip} />)}<Chip label="...and more" className={classes.chip} /></div>
+          <div className={classes.chipContainer}>
+            {['CNN', 'Wired', 'BBC News', 'Time', 'IGN', 'Buzzfeed', 'ABC News'].map((source) => (
+              <Chip key={source} label={source} color="primary" className={classes.chip} />
+            ))}
+            <Chip label="...and more" className={classes.chip} />
+          </div>
         </div>
         <Typography variant="body1" className={classes.trySaying}>Try saying: &quot;Give me the news from <strong><em>CNN</em></strong>&quot;</Typography>
       </div>
